@@ -1,6 +1,6 @@
 using StockVal.Data;
 using StockVal.Models;
-namespace StockValApp.Views;
+namespace StockVal.Views;
 
 //using StockVal.Models;
 //namespace StockVal.Data;

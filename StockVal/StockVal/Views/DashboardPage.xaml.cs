@@ -1,5 +1,5 @@
 using StockVal.Data;
-namespace StockValApp.Views;
+namespace StockVal.Views;
 
 public partial class DashboardPage : ContentPage
 {

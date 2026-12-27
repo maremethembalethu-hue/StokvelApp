@@ -1,6 +1,6 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="StockValApp.Views.PaymentsPage" Title="Payments">
+             x:Class="StockVal.Views.PaymentsPage" Title="Payments">
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="12">
             <Picker x:Name="MemberPicker" Title="Who is paying?" />
