@@ -1,11 +1,42 @@
-﻿<Application xmlns:local="clr-namespace:StockVal"
-             x:Class="StockVal.App">
+﻿<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui" 
+xmlns:local="clr-namespace:StockVal"
+xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+x:Class="StockVal.App">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            <!-- Change a look here once and every screen follows -->
+            <Style x:Key="Card" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="White" />
+                <Setter Property="StrokeThickness" Value="0" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 18" />
+                <Setter Property="Padding" Value="18" />
+            </Style>
+            <Style x:Key="Heading" TargetType="Label">
+                <Setter Property="FontSize" Value="19" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="#0F5C45" />
+            </Style>
+            <Style x:Key="Body" TargetType="Label">
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="LineHeight" Value="1.4" />
+                <Setter Property="TextColor" Value="#12251C" />
+            </Style>
+            <Style x:Key="Main" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="#0F5C45" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="CornerRadius" Value="14" />
+                <Setter Property="HeightRequest" Value="52" />
+            </Style>
+            <Style x:Key="Soft" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="#DCEFE5" />
+                <Setter Property="TextColor" Value="#0F5C45" />
+                <Setter Property="CornerRadius" Value="14" />
+                <Setter Property="HeightRequest" Value="48" />
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

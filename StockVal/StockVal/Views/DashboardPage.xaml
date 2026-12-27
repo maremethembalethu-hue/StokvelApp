@@ -2,8 +2,19 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="StockVal.Views.DashboardPage" Title="Home">
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="12">
-            <Label x:Name="SummaryLabel" FontSize="18" />
+        <VerticalStackLayout Padding="18" Spacing="14">
+            <Border Style="{StaticResource Card}" BackgroundColor="#0F5C45">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Money in the pot" TextColor="#CDE8DC" />
+                    <Label x:Name="BalanceLabel" FontSize="40" FontAttributes="Bold" TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="This month" Style="{StaticResource Heading}" />
+                    <Label x:Name="SummaryLabel" Style="{StaticResource Body}" />
+                </VerticalStackLayout>
+            </Border>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

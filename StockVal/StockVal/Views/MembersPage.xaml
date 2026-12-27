@@ -2,14 +2,28 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="StockVal.Views.MembersPage" Title="Members">
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="12">
-            <Entry x:Name="NameEntry" Placeholder="Full name" />
-            <Entry x:Name="PhoneEntry" Placeholder="Phone (optional)" Keyboard="Telephone" />
-            <Button Text="Add member" Clicked="OnAdd" />
-            <Picker x:Name="MemberPicker" Title="Choose a member" />
-            <Button Text="Move earlier in payout order" Clicked="OnMoveUp" />
-            <Button Text="Remove member" Clicked="OnRemove" />
-            <Label x:Name="ListLabel" FontSize="16" />
+        <VerticalStackLayout Padding="18" Spacing="14">
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="New member" Style="{StaticResource Heading}" />
+                    <Entry x:Name="NameEntry" Placeholder="Full name" Keyboard="Default" TextColor="#12251C" PlaceholderColor="#6B7C73" />
+                    <Entry x:Name="PhoneEntry" Placeholder="Phone (optional)" Keyboard="Telephone" TextColor="#12251C" PlaceholderColor="#6B7C73" />
+                    <Button Text="Add member" Clicked="OnAdd" Style="{StaticResource Main}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Payout order" Style="{StaticResource Heading}" />
+                    <Label x:Name="ListLabel" Style="{StaticResource Body}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Picker x:Name="MemberPicker" Title="Choose a member" TextColor="#12251C" TitleColor="#6B7C73" />
+                    <Button Text="Move earlier" Clicked="OnMoveUp" Style="{StaticResource Soft}" />
+                    <Button Text="Remove member" Clicked="OnRemove" Style="{StaticResource Soft}" />
+                </VerticalStackLayout>
+            </Border>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
