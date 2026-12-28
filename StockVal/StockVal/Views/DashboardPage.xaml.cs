@@ -1,6 +1,7 @@
 using StockVal.Data;
 namespace StockVal.Views;
 
+
 public partial class DashboardPage : ContentPage
 {
     public DashboardPage() => InitializeComponent();
@@ -18,15 +19,14 @@ public partial class DashboardPage : ContentPage
         int month = payouts.Count + 1;   // the month we are busy with
         var next = members.FirstOrDefault(m => m.Turn == month);
 
-        string text = $"Money in the pot: R{moneyIn - moneyOut:0.00}\nMembers: {members.Count}\n";
-        if (next != null)
-        {
-            decimal collected = paid.Where(c => c.Month == month).Sum(c => c.Amount);
-            decimal owing = members.Count * Database.MonthlyAmount - collected;
-            text += $"Month {month} collected: R{collected:0.00}\nStill owing: R{owing:0.00}\nNext payout: {next.Name}";
-        }
-        else if (members.Count > 0) text += "Everyone has been paid. Cycle complete!";
-        else text += "Start by adding members.";
-        SummaryLabel.Text = text;
+        decimal collected = paid.Where(c => c.Month == month).Sum(c => c.Amount);
+        decimal expected = members.Count * Database.MonthlyAmount;
+
+        BalanceLabel.Text = $"R{moneyIn - moneyOut:0.00}";
+        MembersLabel.Text = $"{members.Count}";
+        OwingLabel.Text = next == null ? "R0.00" : $"R{expected - collected:0.00}";
+        NextLabel.Text = next?.Name ?? (members.Count == 0 ? "Add members" : "Cycle complete");
+        ProgressText.Text = next == null ? "" : $"Month {month}: R{collected:0.00} of R{expected:0.00}";
+        MonthBar.Progress = next == null ? 0 : (double)(collected / expected);
     }
 }

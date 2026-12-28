@@ -12,12 +12,13 @@ public partial class PayoutsPage : ContentPage
     {
         var members = await Database.Members();
         var payouts = await Database.Payouts();
-        ScheduleLabel.Text = string.Join("\n", members.Select(m =>
+        BindableLayout.SetItemsSource(Schedule, members.Select(m =>
         {
             var done = payouts.FirstOrDefault(p => p.MemberId == m.Id);
-            return $"Month {m.Turn}: {m.Name} - " +
-                   (done == null ? "waiting" : $"paid R{done.Amount:0.00} on {done.Date:dd MMM}");
-        }));
+            return new Row($"{m.Turn}", m.Name,
+                done == null ? "Waiting" : $"Paid on {done.Date:dd MMM}",
+                done == null ? "" : $"R{done.Amount:0.00}");
+        }).ToList());
     }
 
     async void OnPay(object? sender, EventArgs e)

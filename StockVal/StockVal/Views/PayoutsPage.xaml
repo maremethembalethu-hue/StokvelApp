@@ -2,14 +2,10 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="StockVal.Views.PayoutsPage" Title="Payouts">
     <ScrollView>
-        <VerticalStackLayout Padding="18" Spacing="14">
+        <VerticalStackLayout Padding="18" Spacing="16">
             <Button Text="Pay the next member" Clicked="OnPay" Style="{StaticResource Main}" />
-            <Border Style="{StaticResource Card}">
-                <VerticalStackLayout Spacing="8">
-                    <Label Text="Schedule" Style="{StaticResource Heading}" />
-                    <Label x:Name="ScheduleLabel" Style="{StaticResource Body}" />
-                </VerticalStackLayout>
-            </Border>
+            <Label Text="Schedule" Style="{StaticResource Heading}" />
+            <VerticalStackLayout x:Name="Schedule" Spacing="10" BindableLayout.ItemTemplate="{StaticResource RowCard}" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

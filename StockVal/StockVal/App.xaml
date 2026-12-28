@@ -1,42 +1,129 @@
-﻿<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui" 
-xmlns:local="clr-namespace:StockVal"
-xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
-x:Class="StockVal.App">
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<Application
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="StockVal.App">
     <Application.Resources>
         <ResourceDictionary>
+            <!-- Import shared resources -->
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
-            <!-- Change a look here once and every screen follows -->
+            <!-- Card style -->
             <Style x:Key="Card" TargetType="Border">
                 <Setter Property="BackgroundColor" Value="White" />
                 <Setter Property="StrokeThickness" Value="0" />
-                <Setter Property="StrokeShape" Value="RoundRectangle 18" />
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="22" />
+                    </Setter.Value>
+                </Setter>
                 <Setter Property="Padding" Value="18" />
             </Style>
+            <!-- Input field style -->
+            <Style x:Key="Field" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="#F3F5FA" />
+                <Setter Property="StrokeThickness" Value="0" />
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="14" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Padding" Value="12,0" />
+            </Style>
+            <!-- Heading style -->
             <Style x:Key="Heading" TargetType="Label">
-                <Setter Property="FontSize" Value="19" />
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="TextColor" Value="#171A2E" />
                 <Setter Property="FontAttributes" Value="Bold" />
-                <Setter Property="TextColor" Value="#0F5C45" />
             </Style>
-            <Style x:Key="Body" TargetType="Label">
-                <Setter Property="FontSize" Value="16" />
-                <Setter Property="LineHeight" Value="1.4" />
-                <Setter Property="TextColor" Value="#12251C" />
+            <!-- Large text style -->
+            <Style x:Key="Big" TargetType="Label">
+                <Setter Property="FontSize" Value="24" />
+                <Setter Property="TextColor" Value="#171A2E" />
+                <Setter Property="FontAttributes" Value="Bold" />
             </Style>
+            <!-- Muted text style -->
+            <Style x:Key="Muted" TargetType="Label">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="TextColor" Value="#777C92" />
+                <Setter Property="FontAttributes" Value="None" />
+            </Style>
+            <!-- Main button -->
             <Style x:Key="Main" TargetType="Button">
-                <Setter Property="BackgroundColor" Value="#0F5C45" />
+                <Setter Property="BackgroundColor" Value="#5B45E0" />
                 <Setter Property="TextColor" Value="White" />
-                <Setter Property="CornerRadius" Value="14" />
-                <Setter Property="HeightRequest" Value="52" />
+                <Setter Property="CornerRadius" Value="16" />
+                <Setter Property="HeightRequest" Value="54" />
+                <Setter Property="FontAttributes" Value="Bold" />
             </Style>
+            <!-- Secondary button -->
             <Style x:Key="Soft" TargetType="Button">
-                <Setter Property="BackgroundColor" Value="#DCEFE5" />
-                <Setter Property="TextColor" Value="#0F5C45" />
-                <Setter Property="CornerRadius" Value="14" />
-                <Setter Property="HeightRequest" Value="48" />
+                <Setter Property="BackgroundColor" Value="#ECE9FF" />
+                <Setter Property="TextColor" Value="#4330B8" />
+                <Setter Property="CornerRadius" Value="16" />
+                <Setter Property="HeightRequest" Value="54" />
+                <Setter Property="FontAttributes" Value="Bold" />
             </Style>
+            <!-- Gradient hero card -->
+            <Style x:Key="Hero" TargetType="Border">
+                <Setter Property="StrokeThickness" Value="0" />
+                <Setter Property="Padding" Value="24" />
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="28" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <LinearGradientBrush EndPoint="1,1">
+                            <GradientStop Color="#6D4AFF" Offset="0" />
+                            <GradientStop Color="#2B1C7A" Offset="1" />
+                        </LinearGradientBrush>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <!-- Reusable row template -->
+            <DataTemplate x:Key="RowCard">
+                <Border Style="{StaticResource Card}" Padding="14">
+                    <Grid ColumnDefinitions="44,*,Auto"
+                          ColumnSpacing="12">
+                        <Border
+                            BackgroundColor="#ECE9FF"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 22"
+                            HeightRequest="44">
+                            <Label
+                                Text="{Binding Badge}"
+                                TextColor="#4330B8"
+                                FontAttributes="Bold"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            VerticalOptions="Center">
+                            <Label
+                                Text="{Binding Title}"
+                                TextColor="#171A2E"
+                                FontSize="16"
+                                FontAttributes="Bold" />
+                            <Label
+                                Text="{Binding Subtitle}"
+                                Style="{StaticResource Muted}" />
+                        </VerticalStackLayout>
+                        <Label
+                            Grid.Column="2"
+                            Text="{Binding Value}"
+                            TextColor="#171A2E"
+                            FontAttributes="Bold"
+                            VerticalOptions="Center" />
+
+                    </Grid>
+                </Border>
+            </DataTemplate>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

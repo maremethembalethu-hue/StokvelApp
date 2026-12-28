@@ -16,7 +16,8 @@ public partial class MembersPage : ContentPage
     {
         members = await Database.Members();
         MemberPicker.ItemsSource = members.Select(m => m.Name).ToList();
-        ListLabel.Text = string.Join("\n", members.Select(m => $"{m.Turn}. {m.Name} {m.Phone}"));
+        BindableLayout.SetItemsSource(List, members.Select(m =>
+            new Row(m.Name[..1].ToUpper(), m.Name, m.Phone, $"#{m.Turn}")).ToList());
     }
 
     async Task<bool> Locked()

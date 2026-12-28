@@ -2,22 +2,24 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="StockVal.Views.PaymentsPage" Title="Payments">
     <ScrollView>
-        <VerticalStackLayout Padding="18" Spacing="14">
+        <VerticalStackLayout Padding="18" Spacing="16">
             <Border Style="{StaticResource Card}">
-                <VerticalStackLayout Spacing="8">
+                <VerticalStackLayout Spacing="10">
                     <Label Text="Record a payment" Style="{StaticResource Heading}" />
-                    <Picker x:Name="MemberPicker" Title="Who is paying?" TextColor="#12251C" TitleColor="#6B7C73" />
-                    <Picker x:Name="MonthPicker" Title="For which month?" TextColor="#12251C" TitleColor="#6B7C73" />
-                    <Entry x:Name="AmountEntry" Placeholder="Amount in rand" Keyboard="Numeric" TextColor="#12251C" PlaceholderColor="#6B7C73" />
+                    <Border Style="{StaticResource Field}">
+                        <Picker x:Name="MemberPicker" Title="Who is paying?" TextColor="#171A2E" TitleColor="#777C92" />
+                    </Border>
+                    <Border Style="{StaticResource Field}">
+                        <Picker x:Name="MonthPicker" Title="For which month?" TextColor="#171A2E" TitleColor="#777C92" />
+                    </Border>
+                    <Border Style="{StaticResource Field}">
+                        <Entry x:Name="AmountEntry" Placeholder="Amount in rand" Keyboard="Numeric" TextColor="#171A2E" PlaceholderColor="#777C92" />
+                    </Border>
                     <Button Text="Record payment" Clicked="OnSave" Style="{StaticResource Main}" />
                 </VerticalStackLayout>
             </Border>
-            <Border Style="{StaticResource Card}">
-                <VerticalStackLayout Spacing="8">
-                    <Label Text="History" Style="{StaticResource Heading}" />
-                    <Label x:Name="HistoryLabel" Style="{StaticResource Body}" />
-                </VerticalStackLayout>
-            </Border>
+            <Label Text="History" Style="{StaticResource Heading}" />
+            <VerticalStackLayout x:Name="History" Spacing="10" BindableLayout.ItemTemplate="{StaticResource RowCard}" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

@@ -2,24 +2,26 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="StockVal.Views.MembersPage" Title="Members">
     <ScrollView>
-        <VerticalStackLayout Padding="18" Spacing="14">
+        <VerticalStackLayout Padding="18" Spacing="16">
             <Border Style="{StaticResource Card}">
-                <VerticalStackLayout Spacing="8">
+                <VerticalStackLayout Spacing="10">
                     <Label Text="New member" Style="{StaticResource Heading}" />
-                    <Entry x:Name="NameEntry" Placeholder="Full name" Keyboard="Default" TextColor="#12251C" PlaceholderColor="#6B7C73" />
-                    <Entry x:Name="PhoneEntry" Placeholder="Phone (optional)" Keyboard="Telephone" TextColor="#12251C" PlaceholderColor="#6B7C73" />
+                    <Border Style="{StaticResource Field}">
+                        <Entry x:Name="NameEntry" Placeholder="Full name" Keyboard="Default" TextColor="#171A2E" PlaceholderColor="#777C92" />
+                    </Border>
+                    <Border Style="{StaticResource Field}">
+                        <Entry x:Name="PhoneEntry" Placeholder="Phone (optional)" Keyboard="Telephone" TextColor="#171A2E" PlaceholderColor="#777C92" />
+                    </Border>
                     <Button Text="Add member" Clicked="OnAdd" Style="{StaticResource Main}" />
                 </VerticalStackLayout>
             </Border>
+            <Label Text="Payout order" Style="{StaticResource Heading}" />
+            <VerticalStackLayout x:Name="List" Spacing="10" BindableLayout.ItemTemplate="{StaticResource RowCard}" />
             <Border Style="{StaticResource Card}">
-                <VerticalStackLayout Spacing="8">
-                    <Label Text="Payout order" Style="{StaticResource Heading}" />
-                    <Label x:Name="ListLabel" Style="{StaticResource Body}" />
-                </VerticalStackLayout>
-            </Border>
-            <Border Style="{StaticResource Card}">
-                <VerticalStackLayout Spacing="8">
-                    <Picker x:Name="MemberPicker" Title="Choose a member" TextColor="#12251C" TitleColor="#6B7C73" />
+                <VerticalStackLayout Spacing="10">
+                    <Border Style="{StaticResource Field}">
+                        <Picker x:Name="MemberPicker" Title="Choose a member" TextColor="#171A2E" TitleColor="#777C92" />
+                    </Border>
                     <Button Text="Move earlier" Clicked="OnMoveUp" Style="{StaticResource Soft}" />
                     <Button Text="Remove member" Clicked="OnRemove" Style="{StaticResource Soft}" />
                 </VerticalStackLayout>
