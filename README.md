@@ -10,9 +10,9 @@ A simple app that replaces the paper stokvel book. It records members, their mon
 |---|---|---|
 | <img src="screenshots/home.png" width="240" alt="Home screen"> | <img src="screenshots/members.png" width="240" alt="Members screen"> | <img src="screenshots/payments.png" width="240" alt="Payments screen"> |
 
-| Payout schedule | Payout check |
-|---|---|
-| <img src="screenshots/payouts.png" width="240" alt="Payout schedule"> | <img src="screenshots/payout-blocked.png" width="240" alt="Message shown when the month is not fully paid"> |
+| Payout schedule |
+|---|
+| <img src="screenshots/payouts.png" width="240" alt="Payout schedule"> |
 
 The names shown are made-up test members.
 
